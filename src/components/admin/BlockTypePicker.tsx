@@ -5,6 +5,7 @@ import { useState, useTransition } from "react";
 import {
   CONTENT_TYPES,
   EXERCISE_TYPES_PICKER,
+  QUESTION_TYPES_PICKER,
   type BlockTypeEntry,
 } from "@/components/admin/block-types";
 import { createBlock } from "@/lib/admin/actions";
@@ -72,7 +73,7 @@ export function BlockTypePicker({
       <TypeGroup
         title="Exercícios autocorrigidos"
         subtitle="Blocos com correção automática e XP."
-        items={EXERCISE_TYPES_PICKER}
+        items={passageId ? QUESTION_TYPES_PICKER : EXERCISE_TYPES_PICKER}
         onPick={add}
         pending={pending}
         adding={adding}

@@ -7,6 +7,8 @@
 
 import type { ReactNode } from "react";
 
+import { isExerciseType } from "@/lib/blocks/schemas";
+
 export interface BlockTypeEntry {
   value: string;
   label: string;
@@ -21,11 +23,9 @@ export const CONTENT_TYPES: BlockTypeEntry[] = [
   { value: "dialogue_tts", label: "Diálogo (áudio)", description: "Falas entre personagens.", icon: <IconDialogue /> },
   { value: "pronunciation", label: "Pronúncia", description: "Frases para ouvir e treinar.", icon: <IconPronunciation /> },
   { value: "examples", label: "Exemplos", description: "Frases com tradução e áudio.", icon: <IconExamples /> },
-  { value: "speaking", label: "Speaking (falar)", description: "Aluno fala e o sistema corrige.", icon: <IconSpeaking /> },
   { value: "table", label: "Tabela", description: "Grade de linhas e colunas.", icon: <IconTable /> },
   { value: "image", label: "Imagem", description: "Imagem com legenda.", icon: <IconImage /> },
   { value: "pdf", label: "PDF", description: "Anexe um arquivo PDF.", icon: <IconPdf /> },
-  { value: "passage", label: "Texto base", description: "Texto com várias perguntas juntas.", icon: <IconPassage /> },
 ];
 
 export const EXERCISE_TYPES_PICKER: BlockTypeEntry[] = [
@@ -34,7 +34,15 @@ export const EXERCISE_TYPES_PICKER: BlockTypeEntry[] = [
   { value: "translation", label: "Tradução", description: "Traduzir a frase.", icon: <IconTranslate /> },
   { value: "reorder_words", label: "Reordenar palavras", description: "Montar a frase na ordem certa.", icon: <IconReorder /> },
   { value: "error_correction", label: "Correção de erro", description: "Reescrever frase corrigida.", icon: <IconCorrection /> },
+  { value: "speaking", label: "Speaking (falar)", description: "Aluno fala e o sistema corrige.", icon: <IconSpeaking /> },
+  { value: "passage", label: "Texto base", description: "Texto com várias perguntas juntas.", icon: <IconPassage /> },
 ];
+
+// O que pode ficar dentro de um texto base: só os tipos que têm gabarito e
+// contam para concluir a parte. Speaking e o próprio texto base ficam de fora.
+export const QUESTION_TYPES_PICKER = EXERCISE_TYPES_PICKER.filter((t) =>
+  isExerciseType(t.value),
+);
 
 export const ALL_TYPES = [...CONTENT_TYPES, ...EXERCISE_TYPES_PICKER];
 
@@ -42,9 +50,13 @@ export const TYPE_LABEL: Record<string, string> = Object.fromEntries(
   ALL_TYPES.map((t) => [t.value, t.label]),
 );
 
-// Set para checagem rápida no conditional do título — todo bloco de
-// conteúdo lecionado aceita título opcional no topo.
-export const CONTENT_TYPE_VALUES = new Set(CONTENT_TYPES.map((t) => t.value));
+// Set para checagem rápida no conditional do título: conteúdo lecionado,
+// speaking e texto base aceitam título opcional no topo.
+export const TITLED_TYPE_VALUES = new Set([
+  ...CONTENT_TYPES.map((t) => t.value),
+  "speaking",
+  "passage",
+]);
 
 // --- Ícones inline (SVG outline 24x24) — só usados no catálogo ---
 function svgProps() {

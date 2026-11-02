@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useRef, useState, useTransition } from "react";
 
 import {
-  CONTENT_TYPE_VALUES,
+  TITLED_TYPE_VALUES,
   TYPE_LABEL,
 } from "@/components/admin/block-types";
 import { DialogueLinesEditor } from "@/components/admin/DialogueLinesEditor";
@@ -174,7 +174,7 @@ export function BlockForm({
         </div>
       </div>
 
-      {CONTENT_TYPE_VALUES.has(type) && (
+      {TITLED_TYPE_VALUES.has(type) && (
         <input
           name="title"
           defaultValue={initial.title}
