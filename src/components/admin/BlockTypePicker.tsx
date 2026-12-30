@@ -28,11 +28,11 @@ export function BlockTypePicker({
 }) {
   const [pending, startTransition] = useTransition();
   // Qual card está sendo criado — para dar feedback só nele.
-  const [adding, setAdding] = useState<string | null>(null);
+  const [adding, setAdding] = useState<BlockTypeEntry | null>(null);
 
   function add(entry: BlockTypeEntry) {
     if (pending) return;
-    setAdding(entry.label);
+    setAdding(entry);
     // createBlock lê part_id + type do FormData. Sem os campos de conteúdo,
     // buildBlockData devolve o payload vazio do tipo — o bloco nasce em
     // branco e o admin preenche no editor logo acima (autosave).
@@ -95,7 +95,7 @@ function TypeGroup({
   items: BlockTypeEntry[];
   onPick: (entry: BlockTypeEntry) => void;
   pending: boolean;
-  adding: string | null;
+  adding: BlockTypeEntry | null;
 }) {
   return (
     <section className="flex flex-col gap-3">
@@ -105,7 +105,7 @@ function TypeGroup({
       </div>
       <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {items.map((it) => {
-          const isAdding = adding === it.label;
+          const isAdding = adding === it;
           return (
             <li key={it.label}>
               <button

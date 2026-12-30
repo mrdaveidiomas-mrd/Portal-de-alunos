@@ -17,7 +17,10 @@ export interface BlockTypeEntry {
 }
 
 export const CONTENT_TYPES: BlockTypeEntry[] = [
-  { value: "rich_text", label: "Texto", description: "Explicação detalhada ou texto.", icon: <IconText /> },
+  // Mesmo bloco "passage" dos exercícios: sem perguntas, é conteúdo. Substitui o
+  // antigo "Texto" (rich_text), que segue valendo nos blocos já criados e na
+  // importação de PDF.
+  { value: "passage", label: "Texto, áudio ou vídeo", description: "Explicação, com perguntas ou não.", icon: <IconText /> },
   { value: "reading_tts", label: "Leitura (áudio)", description: "Texto com botão de áudio.", icon: <IconReading /> },
   { value: "vocabulary", label: "Vocabulário", description: "Lista termo + tradução + áudio.", icon: <IconVocab /> },
   { value: "dialogue_tts", label: "Diálogo (áudio)", description: "Falas entre personagens.", icon: <IconDialogue /> },
@@ -26,9 +29,6 @@ export const CONTENT_TYPES: BlockTypeEntry[] = [
   { value: "table", label: "Tabela", description: "Grade de linhas e colunas.", icon: <IconTable /> },
   { value: "image", label: "Imagem", description: "Imagem com legenda.", icon: <IconImage /> },
   { value: "pdf", label: "PDF", description: "Anexe um arquivo PDF.", icon: <IconPdf /> },
-  // Mesmo bloco "passage" dos exercícios: vídeo sem perguntas é conteúdo, e as
-  // perguntas podem ser adicionadas depois.
-  { value: "passage", label: "Vídeo (YouTube)", description: "Com ou sem perguntas sobre ele.", icon: <IconVideo /> },
 ];
 
 export const EXERCISE_TYPES_PICKER: BlockTypeEntry[] = [
@@ -49,17 +49,17 @@ export const QUESTION_TYPES_PICKER = EXERCISE_TYPES_PICKER.filter((t) =>
 
 export const ALL_TYPES = [...CONTENT_TYPES, ...EXERCISE_TYPES_PICKER];
 
-// Rótulo do editor. "passage" aparece nos dois grupos: vale o dos exercícios.
-export const TYPE_LABEL: Record<string, string> = Object.fromEntries(
-  ALL_TYPES.map((t) => [t.value, t.label]),
-);
+export const TYPE_LABEL: Record<string, string> = {
+  rich_text: "Texto",
+  ...Object.fromEntries(ALL_TYPES.map((t) => [t.value, t.label])),
+};
 
 // Set para checagem rápida no conditional do título: conteúdo lecionado,
-// speaking e texto base aceitam título opcional no topo.
+// speaking e o antigo bloco de texto aceitam título opcional no topo.
 export const TITLED_TYPE_VALUES = new Set([
   ...CONTENT_TYPES.map((t) => t.value),
   "speaking",
-  "passage",
+  "rich_text",
 ]);
 
 // --- Ícones inline (SVG outline 24x24) — só usados no catálogo ---
@@ -173,16 +173,6 @@ function IconPdf() {
       <path d="M14 3v5h5" />
       <path d="M8.5 13.5h1a1.5 1.5 0 0 1 0 3h-1zM8.5 16.5v-3" />
       <path d="M14.5 13.5h2M14.5 13.5v3M14.5 15h1.5" />
-    </svg>
-  );
-}
-
-function IconVideo() {
-  // Tela com botão de play.
-  return (
-    <svg {...svgProps()}>
-      <rect x="3" y="5" width="18" height="14" rx="3" />
-      <path d="m10 9 5 3-5 3z" />
     </svg>
   );
 }
