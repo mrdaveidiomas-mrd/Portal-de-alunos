@@ -209,12 +209,6 @@ export function BlockForm({
 
       {type === "passage" && (
         <>
-          <PassageAudioField
-            courseId={courseId}
-            initialUrl={initial.audioUrl}
-            onFlush={() => flushSave()}
-          />
-          <PassageVideoField initialUrl={initial.videoUrl} />
           <RichTextEditor
             name="text"
             initialHtml={initial.text ?? ""}
@@ -222,11 +216,7 @@ export function BlockForm({
             onUpdate={handleFormChange}
             onFlush={() => flushSave()}
           />
-          <Hint>
-            Use áudio, vídeo, texto ou uma combinação, com ou sem perguntas. Para
-            um exercício só de escuta, deixe o texto vazio: tudo o que for
-            escrito aqui aparece para o aluno.
-          </Hint>
+          <PassageVideoField initialUrl={initial.videoUrl} />
         </>
       )}
 
@@ -472,13 +462,32 @@ export function BlockForm({
         </>
       )}
 
+      {/* Os dois campos se misturam neste flex: as prévias ocupam a linha
+          inteira, em cima, e os botões ficam lado a lado, embaixo. */}
       {(isExerciseType(type) || type === "passage") && (
-        <QuestionImageField
-          courseId={courseId}
-          initialUrl={initial.imageUrl}
-          initialAlt={initial.imageAlt}
-          onFlush={() => flushSave()}
-        />
+        <div className="flex flex-wrap items-center gap-2">
+          {type === "passage" && (
+            <PassageAudioField
+              courseId={courseId}
+              initialUrl={initial.audioUrl}
+              onFlush={() => flushSave()}
+            />
+          )}
+          <QuestionImageField
+            courseId={courseId}
+            initialUrl={initial.imageUrl}
+            initialAlt={initial.imageAlt}
+            onFlush={() => flushSave()}
+          />
+        </div>
+      )}
+
+      {type === "passage" && (
+        <Hint>
+          Use texto, vídeo, áudio ou uma combinação, com ou sem perguntas. Para
+          um exercício só de escuta, deixe o texto vazio: tudo o que for escrito
+          nele aparece para o aluno.
+        </Hint>
       )}
 
       {isExerciseType(type) && passages.length > 0 && (

@@ -21,7 +21,7 @@ export function PassageVideoField({ initialUrl = "" }: { initialUrl?: string }) 
         inputMode="url"
         value={url}
         onChange={(e) => setUrl(e.target.value)}
-        placeholder="Link do vídeo no YouTube (opcional)"
+        placeholder="Link do vídeo no YouTube"
         aria-label="Link do vídeo no YouTube"
         aria-invalid={invalid}
         className={inputCls}

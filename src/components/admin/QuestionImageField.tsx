@@ -16,6 +16,8 @@ const inputCls =
 // Imagem OPCIONAL de uma pergunta (ou de um texto base). Mesmo fluxo do
 // ImageUploadField, em versão compacta. A URL vem do upload, então vai num
 // hidden input CONTROLADO + flush imediato: o `onChange` do <form> não a vê.
+// Renderiza com `contents`: quem dispõe a prévia e os botões é o flex do
+// BlockForm.
 export function QuestionImageField({
   courseId,
   initialUrl = "",
@@ -61,7 +63,7 @@ export function QuestionImageField({
   }
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="contents">
       <input
         ref={hiddenRef}
         type="hidden"
@@ -77,16 +79,25 @@ export function QuestionImageField({
         onChange={(e) => handleFile(e.target.files?.[0])}
       />
 
-      {url && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={url}
-          alt=""
-          className="max-h-48 w-auto max-w-full rounded-md border border-border-primary object-contain"
+      {/* Sempre no DOM, mesmo sem imagem: o autosave relê o form inteiro. */}
+      <div className={url ? "order-2 flex w-full flex-col gap-2" : "hidden"}>
+        {url && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={url}
+            alt=""
+            className="max-h-48 w-auto max-w-full self-start rounded-md border border-border-primary object-contain"
+          />
+        )}
+        <input
+          name="image_alt"
+          defaultValue={initialAlt}
+          placeholder="Descreva a imagem para quem não pode vê-la"
+          className={inputCls}
         />
-      )}
+      </div>
 
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="order-3 flex flex-wrap items-center gap-2">
         <Button
           type="button"
           variant="secondary"
@@ -96,7 +107,7 @@ export function QuestionImageField({
         >
           {url ? "Trocar imagem" : "Adicionar imagem"}
         </Button>
-        {url ? (
+        {url && (
           <Button
             type="button"
             variant="ghost"
@@ -105,21 +116,10 @@ export function QuestionImageField({
             onClick={removeImage}
             disabled={pending}
           >
-            <TrashIcon className="h-4 w-4" /> Remover
+            <TrashIcon className="h-4 w-4" /> Remover imagem
           </Button>
-        ) : (
-          <span className="text-xs text-fg-tertiary">Opcional, até 5 MB.</span>
         )}
       </div>
-
-      {/* Fica no DOM mesmo sem imagem: o autosave relê o form inteiro. */}
-      <input
-        name="image_alt"
-        defaultValue={initialAlt}
-        hidden={!url}
-        placeholder="Descreva a imagem para quem não pode vê-la"
-        className={inputCls}
-      />
     </div>
   );
 }

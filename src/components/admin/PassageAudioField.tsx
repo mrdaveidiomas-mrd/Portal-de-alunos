@@ -12,7 +12,8 @@ import { toast } from "@/lib/toast/store";
 
 // Áudio OPCIONAL do texto base, para exercícios de escuta. Mesmo fluxo do
 // QuestionImageField: a URL vem do upload, então vai num hidden input
-// CONTROLADO + flush imediato.
+// CONTROLADO + flush imediato. Renderiza com `contents`: quem dispõe a prévia e
+// os botões é o flex do BlockForm.
 export function PassageAudioField({
   courseId,
   initialUrl = "",
@@ -53,7 +54,7 @@ export function PassageAudioField({
   }
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="contents">
       <input
         ref={hiddenRef}
         type="hidden"
@@ -75,11 +76,11 @@ export function PassageAudioField({
           controls
           preload="metadata"
           src={url}
-          className="w-full"
+          className="order-1 w-full"
         />
       )}
 
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="order-3 flex flex-wrap items-center gap-2">
         <Button
           type="button"
           variant="secondary"
@@ -89,7 +90,7 @@ export function PassageAudioField({
         >
           {url ? "Trocar áudio" : "Adicionar áudio"}
         </Button>
-        {url ? (
+        {url && (
           <Button
             type="button"
             variant="ghost"
@@ -98,12 +99,8 @@ export function PassageAudioField({
             onClick={() => applyUrl("")}
             disabled={pending}
           >
-            <TrashIcon className="h-4 w-4" /> Remover
+            <TrashIcon className="h-4 w-4" /> Remover áudio
           </Button>
-        ) : (
-          <span className="text-xs text-fg-tertiary">
-            Opcional. MP3, M4A ou WAV, até 25 MB.
-          </span>
         )}
       </div>
     </div>
