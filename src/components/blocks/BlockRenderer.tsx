@@ -156,7 +156,7 @@ export function BlockRenderer({
       return parsed.success ? (
         <PassageBlock data={parsed.data} />
       ) : (
-        <Notice>Texto base inválido.</Notice>
+        <Notice>Texto ou áudio base inválido.</Notice>
       );
     }
     case "speaking": {

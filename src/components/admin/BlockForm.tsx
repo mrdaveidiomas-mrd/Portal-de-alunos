@@ -9,6 +9,7 @@ import {
 } from "@/components/admin/block-types";
 import { DialogueLinesEditor } from "@/components/admin/DialogueLinesEditor";
 import { ImageUploadField } from "@/components/admin/ImageUploadField";
+import { PassageAudioField } from "@/components/admin/PassageAudioField";
 import { PdfUploadField } from "@/components/admin/PdfUploadField";
 import { QuestionImageField } from "@/components/admin/QuestionImageField";
 import { RichTextEditor } from "@/components/admin/RichTextEditor";
@@ -48,6 +49,8 @@ export interface BlockInitial {
   // imagem opcional das perguntas
   imageUrl?: string;
   imageAlt?: string;
+  // áudio do texto base
+  audioUrl?: string;
   // texto base ao qual a pergunta pertence
   passageId?: string;
 }
@@ -203,13 +206,24 @@ export function BlockForm({
       )}
 
       {type === "passage" && (
-        <RichTextEditor
-          name="text"
-          initialHtml={initial.text ?? ""}
-          placeholder="Escreva o texto que as perguntas vão usar…"
-          onUpdate={handleFormChange}
-          onFlush={() => flushSave()}
-        />
+        <>
+          <PassageAudioField
+            courseId={courseId}
+            initialUrl={initial.audioUrl}
+            onFlush={() => flushSave()}
+          />
+          <RichTextEditor
+            name="text"
+            initialHtml={initial.text ?? ""}
+            placeholder="Escreva o texto que as perguntas vão usar…"
+            onUpdate={handleFormChange}
+            onFlush={() => flushSave()}
+          />
+          <Hint>
+            Use áudio, texto ou os dois. Para um exercício só de escuta, deixe o
+            texto vazio: tudo o que for escrito aqui aparece para o aluno.
+          </Hint>
+        </>
       )}
 
       {type === "table" && (
@@ -465,7 +479,9 @@ export function BlockForm({
 
       {isExerciseType(type) && passages.length > 0 && (
         <label className="flex flex-col gap-1">
-          <span className="text-xs text-fg-secondary">Texto base</span>
+          <span className="text-xs text-fg-secondary">
+            Texto ou áudio base
+          </span>
           <select
             name="passage_id"
             defaultValue={initial.passageId ?? ""}

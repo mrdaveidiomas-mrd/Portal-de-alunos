@@ -35,7 +35,7 @@ export const EXERCISE_TYPES_PICKER: BlockTypeEntry[] = [
   { value: "reorder_words", label: "Reordenar palavras", description: "Montar a frase na ordem certa.", icon: <IconReorder /> },
   { value: "error_correction", label: "Correção de erro", description: "Reescrever frase corrigida.", icon: <IconCorrection /> },
   { value: "speaking", label: "Speaking (falar)", description: "Aluno fala e o sistema corrige.", icon: <IconSpeaking /> },
-  { value: "passage", label: "Texto base", description: "Texto com várias perguntas juntas.", icon: <IconPassage /> },
+  { value: "passage", label: "Texto ou áudio base", description: "Uma ou mais perguntas sobre ele.", icon: <IconPassage /> },
 ];
 
 // O que pode ficar dentro de um texto base: só os tipos que têm gabarito e

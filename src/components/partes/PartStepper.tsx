@@ -234,9 +234,11 @@ export function PartStepper({
               key={block.id}
               className="flex flex-col gap-3 border-t border-border-primary pt-6"
             >
-              <span className="text-xs font-medium uppercase text-fg-tertiary">
-                Pergunta {i + 1} de {page.items.length}
-              </span>
+              {page.items.length > 1 && (
+                <span className="text-xs font-medium uppercase text-fg-tertiary">
+                  Pergunta {i + 1} de {page.items.length}
+                </span>
+              )}
               <BlockRenderer
                 block={block}
                 tts={tts}

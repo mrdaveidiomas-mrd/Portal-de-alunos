@@ -99,7 +99,13 @@ function toInitial(
     }
     case "passage": {
       const p = passageData.safeParse(data);
-      return p.success ? { title: p.data.title ?? "", text: p.data.text } : {};
+      return p.success
+        ? {
+            title: p.data.title ?? "",
+            text: p.data.text,
+            audioUrl: p.data.audioUrl,
+          }
+        : {};
     }
     case "pdf": {
       const p = pdfData.safeParse(data);
@@ -236,7 +242,7 @@ export default async function AdminPartPage({
       id: passage.id,
       label:
         passageData.safeParse(passage.data).data?.title?.trim() ||
-        `Texto base ${i + 1}`,
+        `Texto ou áudio base ${i + 1}`,
     }));
 
   function renderBlock(block: NonNullable<typeof blocks>[number]) {
@@ -277,7 +283,7 @@ export default async function AdminPartPage({
                 {page.items.map((item) => renderBlock(item))}
                 <details className="rounded-lg border border-dashed border-border-primary p-4">
                   <summary className="cursor-pointer text-sm font-medium text-fg-secondary">
-                    Adicionar pergunta a este texto
+                    Adicionar pergunta sobre este conteúdo
                   </summary>
                   <div className="mt-4">
                     <BlockTypePicker
