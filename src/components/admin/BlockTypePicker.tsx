@@ -32,7 +32,7 @@ export function BlockTypePicker({
 
   function add(entry: BlockTypeEntry) {
     if (pending) return;
-    setAdding(entry.value);
+    setAdding(entry.label);
     // createBlock lê part_id + type do FormData. Sem os campos de conteúdo,
     // buildBlockData devolve o payload vazio do tipo — o bloco nasce em
     // branco e o admin preenche no editor logo acima (autosave).
@@ -105,9 +105,9 @@ function TypeGroup({
       </div>
       <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {items.map((it) => {
-          const isAdding = adding === it.value;
+          const isAdding = adding === it.label;
           return (
-            <li key={it.value}>
+            <li key={it.label}>
               <button
                 type="button"
                 onClick={() => onPick(it)}

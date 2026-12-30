@@ -10,6 +10,7 @@ import {
 import { DialogueLinesEditor } from "@/components/admin/DialogueLinesEditor";
 import { ImageUploadField } from "@/components/admin/ImageUploadField";
 import { PassageAudioField } from "@/components/admin/PassageAudioField";
+import { PassageVideoField } from "@/components/admin/PassageVideoField";
 import { PdfUploadField } from "@/components/admin/PdfUploadField";
 import { QuestionImageField } from "@/components/admin/QuestionImageField";
 import { RichTextEditor } from "@/components/admin/RichTextEditor";
@@ -49,8 +50,9 @@ export interface BlockInitial {
   // imagem opcional das perguntas
   imageUrl?: string;
   imageAlt?: string;
-  // áudio do texto base
+  // áudio e vídeo do texto base
   audioUrl?: string;
+  videoUrl?: string;
   // texto base ao qual a pergunta pertence
   passageId?: string;
 }
@@ -212,6 +214,7 @@ export function BlockForm({
             initialUrl={initial.audioUrl}
             onFlush={() => flushSave()}
           />
+          <PassageVideoField initialUrl={initial.videoUrl} />
           <RichTextEditor
             name="text"
             initialHtml={initial.text ?? ""}
@@ -220,8 +223,9 @@ export function BlockForm({
             onFlush={() => flushSave()}
           />
           <Hint>
-            Use áudio, texto ou os dois. Para um exercício só de escuta, deixe o
-            texto vazio: tudo o que for escrito aqui aparece para o aluno.
+            Use áudio, vídeo, texto ou uma combinação, com ou sem perguntas. Para
+            um exercício só de escuta, deixe o texto vazio: tudo o que for
+            escrito aqui aparece para o aluno.
           </Hint>
         </>
       )}
@@ -480,7 +484,7 @@ export function BlockForm({
       {isExerciseType(type) && passages.length > 0 && (
         <label className="flex flex-col gap-1">
           <span className="text-xs text-fg-secondary">
-            Texto ou áudio base
+            Texto, áudio ou vídeo
           </span>
           <select
             name="passage_id"

@@ -119,11 +119,13 @@ const questionImageFields = {
   imageAlt: z.string().optional(),
 };
 
-// Texto base: enunciado comum a uma ou mais perguntas, em texto e/ou áudio
-// (bucket `lesson-audios`), apresentado junto delas na mesma página. O vínculo mora na pergunta (`passageId`); ver lib/blocks/pages.ts.
+// Texto base: enunciado comum às perguntas, em texto, áudio (bucket
+// `lesson-audios`) e/ou vídeo do YouTube, apresentado junto delas na mesma
+// página. Sem perguntas, é só uma página de conteúdo. O vínculo mora na pergunta (`passageId`); ver lib/blocks/pages.ts.
 export const passageData = z.object({
   ...questionImageFields,
   audioUrl: z.string().optional(),
+  videoUrl: z.string().optional(),
   title: z.string().optional(),
   text: z.string(),
 });

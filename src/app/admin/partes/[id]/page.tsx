@@ -104,6 +104,7 @@ function toInitial(
             title: p.data.title ?? "",
             text: p.data.text,
             audioUrl: p.data.audioUrl,
+            videoUrl: p.data.videoUrl,
           }
         : {};
     }
@@ -242,7 +243,7 @@ export default async function AdminPartPage({
       id: passage.id,
       label:
         passageData.safeParse(passage.data).data?.title?.trim() ||
-        `Texto ou áudio base ${i + 1}`,
+        `Texto, áudio ou vídeo ${i + 1}`,
     }));
 
   function renderBlock(block: NonNullable<typeof blocks>[number]) {

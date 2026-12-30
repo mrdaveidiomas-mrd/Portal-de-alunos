@@ -524,6 +524,7 @@ function buildBlockData(type: string, formData: FormData): {
         data: {
           ...questionImage,
           audioUrl: str(formData, "audio_url") || undefined,
+          videoUrl: str(formData, "video_url") || undefined,
           title: str(formData, "title") || undefined,
           text: str(formData, "text"),
         },
