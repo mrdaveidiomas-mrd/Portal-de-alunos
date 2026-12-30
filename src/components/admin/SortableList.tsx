@@ -94,6 +94,11 @@ export function SortableList({
     });
   }
 
+  // `order` só guarda a ORDEM. O conteúdo vem sempre da prop: quando muda algo
+  // dentro de um item (ex.: lição nova num módulo), os ids da lista continuam
+  // iguais e a ressincronização acima não dispara.
+  const contentById = new Map(items.map((it) => [it.id, it.content]));
+
   if (order.length === 0 && emptyMessage) {
     return <>{emptyMessage}</>;
   }
@@ -111,7 +116,7 @@ export function SortableList({
         <div className={className}>
           {order.map((item) => (
             <SortableRow key={item.id} id={item.id}>
-              {item.content}
+              {contentById.get(item.id) ?? item.content}
             </SortableRow>
           ))}
         </div>
