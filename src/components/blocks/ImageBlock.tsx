@@ -1,3 +1,4 @@
+import { ZoomableImage } from "@/components/blocks/ZoomableImage";
 import type { ImageData } from "@/lib/blocks/schemas";
 import { cn } from "@/lib/utils/cn";
 
@@ -20,14 +21,11 @@ export function ImageBlock({ data }: { data: ImageData }) {
       {data.title && (
         <h4 className="font-medium text-fg-primary">{data.title}</h4>
       )}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
+      <ZoomableImage
         src={data.url}
-        alt={data.alt ?? ""}
-        className={cn(
-          "h-auto w-full rounded-md border border-border-primary",
-          WIDTH_CLS[data.width ?? "full"],
-        )}
+        alt={data.alt}
+        className={cn("w-full", WIDTH_CLS[data.width ?? "full"])}
+        imageClassName="h-auto w-full rounded-md border border-border-primary"
       />
       {data.caption && (
         <figcaption className="text-sm text-fg-secondary">
