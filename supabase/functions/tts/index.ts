@@ -88,22 +88,39 @@ const DIALOG_VOICES: Record<
   },
 };
 
-const NAME_GENDER: Record<string, "m" | "f"> = {
-  john: "m", connor: "m", pedro: "m", mike: "m", leo: "m", nigel: "m",
-  peter: "m", caleb: "m", renan: "m", sanjay: "m", sean: "m", brown: "m",
-  carlos: "m", miguel: "m", theo: "m", david: "m", mark: "m", james: "m",
-  robert: "m", paul: "m", tom: "m", jack: "m",
-  sarah: "f", emma: "f", laura: "f", pauline: "f", maria: "f", julia: "f",
-  ana: "f", annie: "f", anna: "f", sophia: "f", olivia: "f", mary: "f",
-  jane: "f", sandra: "f", emily: "f", grace: "f",
-};
+// Nomes comuns nos diálogos (50 + 50), em minúsculas e SEM acento. Nomes usados
+// pelos dois gêneros (Alex, Sam, Chris…) ficam de fora de propósito: o admin
+// escolhe a voz deles no editor do diálogo.
+const MALE_NAMES = [
+  "adam", "andrew", "ben", "brian", "brown", "caleb", "carlos", "charles",
+  "connor", "daniel", "david", "diego", "eric", "george", "harry", "henry",
+  "jack", "james", "joao", "john", "jose", "joseph", "juan", "kevin", "leo",
+  "lucas", "luis", "luke", "mark", "matthew", "michael", "miguel", "mike",
+  "nick", "nigel", "oliver", "paul", "pedro", "peter", "renan", "richard",
+  "robert", "ryan", "sanjay", "sean", "steve", "theo", "thomas", "tom",
+  "william",
+];
+const FEMALE_NAMES = [
+  "alice", "amanda", "amy", "ana", "anna", "annie", "betty", "camila", "carla",
+  "carmen", "chloe", "claire", "diana", "elizabeth", "emily", "emma",
+  "fernanda", "grace", "hannah", "helen", "isabella", "jane", "jennifer",
+  "jessica", "julia", "karen", "kate", "laura", "linda", "lisa", "lucia",
+  "lucy", "maria", "mary", "megan", "melissa", "michelle", "nancy", "nicole",
+  "olivia", "patricia", "pauline", "rachel", "rebecca", "sandra", "sarah",
+  "sofia", "sophia", "sophie", "susan",
+];
+const NAME_GENDER = new Map<string, "m" | "f">([
+  ...MALE_NAMES.map((n): [string, "m"] => [n, "m"]),
+  ...FEMALE_NAMES.map((n): [string, "f"] => [n, "f"]),
+]);
 
 function inferGender(speaker: string): "m" | "f" | null {
-  const s = speaker.toLowerCase();
+  // Sem acentos: "José" e "Jose" são o mesmo nome.
+  const s = speaker.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
   if (/\b(mrs|ms|miss)\b/.test(s)) return "f";
   if (/\bmr\b\.?/.test(s)) return "m";
-  const token = (s.match(/[a-zà-ú]+/) ?? [""])[0]!;
-  return NAME_GENDER[token] ?? null;
+  const token = s.match(/[a-z]+/)?.[0] ?? "";
+  return NAME_GENDER.get(token) ?? null;
 }
 
 // Escolha do admin para o personagem. Vem do cliente: qualquer valor fora do
